@@ -41,12 +41,11 @@ task push-kustomize-base
 
 ## Flux Deployment
 
-Deploy as part of the homerun2 stack using Flux:
-
-```bash
-dagger call -m github.com/stuttgart-things/blueprints/kubernetes-deployment@v1.68.0 \
-  deploy --kubeconfig /path/to/kubeconfig --namespace homerun2
-```
+Deploy as part of the homerun2 stack using Flux: the bundle component
+`apps/homerun2/components/light-catcher` in
+[stuttgart-things/flux](https://github.com/stuttgart-things/flux/tree/main/apps/homerun2/components/light-catcher)
+is selected in a cluster's homerun2 Kustomization; nothing is deployed with a
+`dagger call` here.
 
 ## Development
 
