@@ -16,7 +16,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       github.event.workflow_run.conclusion == 'success'
-    uses: stuttgart-things/github-workflow-templates/.github/workflows/call-go-release.yaml@15bb803fd72658fda50120f8a566d5594061e6ee # v1.2.0
+    uses: stuttgart-things/github-workflow-templates/.github/workflows/call-go-release.yaml@27ec1fc04fac8e0e7fcc1c57094575fa1ca34eec # v2.2.0
     with:
       runs-on: ubuntu-latest
       stage-image: true
@@ -75,6 +75,7 @@ jobs:
         if: steps.version.outputs.new_release == 'true'
         uses: dagger/dagger-for-github@v8.4.1
         with:
+          version: "0.21.12"
           module: github.com/stuttgart-things/dagger/kcl@v0.82.1
           call: >-
             push-kustomize-base
@@ -82,8 +83,8 @@ jobs:
             --parameters-file ./tests/kcl-wled-mock-profile.yaml
             --address ghcr.io/stuttgart-things/homerun2-wled-mock-kustomize
             --tag ${{ steps.version.outputs.version }}
-            --user env:GITHUB_USER
-            --password env:GITHUB_TOKEN
+            --user env://GITHUB_USER
+            --password env://GITHUB_TOKEN
           cloud-token: ${{ secrets.DAGGER_CLOUD_TOKEN }}
         env:
           GITHUB_USER: ${{ github.actor }}
