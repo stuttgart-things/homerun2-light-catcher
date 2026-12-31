@@ -6,14 +6,14 @@ package main
 
 import (
 	"context"
-	"dagger/dagger/internal/dagger"
+	"dagger/homerun2-light-catcher/internal/dagger"
 	"fmt"
 )
 
-type Dagger struct{}
+type Homerun2LightCatcher struct{}
 
 // Lint runs golangci-lint on the source code
-func (m *Dagger) Lint(
+func (m *Homerun2LightCatcher) Lint(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -26,7 +26,7 @@ func (m *Dagger) Lint(
 }
 
 // Build compiles the Go binary
-func (m *Dagger) Build(
+func (m *Homerun2LightCatcher) Build(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -56,7 +56,7 @@ func (m *Dagger) Build(
 }
 
 // BuildImage builds a container image using ko and optionally pushes it
-func (m *Dagger) BuildImage(
+func (m *Homerun2LightCatcher) BuildImage(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -73,7 +73,7 @@ func (m *Dagger) BuildImage(
 }
 
 // ScanImage scans a container image for vulnerabilities using Trivy
-func (m *Dagger) ScanImage(
+func (m *Homerun2LightCatcher) ScanImage(
 	ctx context.Context,
 	imageRef string,
 	// +optional
@@ -86,7 +86,7 @@ func (m *Dagger) ScanImage(
 }
 
 // BuildMockImage builds a container image for the WLED mock server using ko
-func (m *Dagger) BuildMockImage(
+func (m *Homerun2LightCatcher) BuildMockImage(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -103,7 +103,7 @@ func (m *Dagger) BuildMockImage(
 }
 
 // BuildAndTestBinary builds the binary and runs integration tests with Redis
-func (m *Dagger) BuildAndTestBinary(
+func (m *Homerun2LightCatcher) BuildAndTestBinary(
 	ctx context.Context,
 	source *dagger.Directory,
 	// +optional

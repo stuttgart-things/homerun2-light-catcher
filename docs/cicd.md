@@ -11,7 +11,7 @@
 
 ## Dagger Functions
 
-The CI module in `dagger/main.go` provides:
+The CI module in `.dagger/homerun2-light-catcher/main.go` provides:
 
 | Function | Description |
 |----------|-------------|
