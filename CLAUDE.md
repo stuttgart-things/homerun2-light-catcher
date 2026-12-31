@@ -11,7 +11,7 @@ homerun2-light-catcher — Go microservice that consumes messages from Redis Str
 - **Library**: `homerun-library/v4` for shared types, Redis JSON, helpers
 - **WLED**: HTTP client for WLED JSON API (`/json/state`)
 - **Build**: ko (`.ko.yaml`), no Dockerfile
-- **CI**: Dagger modules (`dagger/main.go`), Taskfile
+- **CI**: Dagger modules (`.dagger/homerun2-light-catcher/main.go`), Taskfile
 - **Deploy**: KCL manifests (`kcl/`), Kustomize, Kubernetes
 - **Infra**: GitHub Actions, semantic-release
 
@@ -81,7 +81,7 @@ Redis Stream ──► RedisCatcher ──┬──► LogHandler (structured sl
 - `internal/dashboard/dashboard.go` — the dashboard page; colours on the homerun2 `--hr-*` tokens (a `:where(:root)` copy, the portal's `/static/homerun2-tokens.css` linked when `X-Forwarded-Prefix` is set), compact header under `html.hr-embedded` in the portal's iframe
 - `internal/mock/fragments.go` — the mock's `/ui/manifest.json` and `/ui/fragment/state` (strip state: on/off, brightness, last change, per segment swatch/effect/palette) for homerun2-portal, under `BASE_PATH` like the rest of the UI; the WLED API stays at the root
 - `internal/dashboard/fragments.go` — `/ui/manifest.json` and `/ui/fragment/events` for homerun2-portal: bare HTML styled by the portal's `hr-*` classes, every URL carries `BASE_PATH`
-- `dagger/main.go` — CI functions (Lint, Build, BuildImage, ScanImage, BuildAndTestBinary)
+- `.dagger/homerun2-light-catcher/main.go` — CI functions (Lint, Build, BuildImage, ScanImage, BuildAndTestBinary)
 - `kcl/` — KCL deployment manifests
 - `tests/profile.yaml` — test effect profile
 - `Taskfile.yaml` — task runner for build/test/deploy/release

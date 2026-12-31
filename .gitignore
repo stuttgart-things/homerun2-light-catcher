@@ -4,7 +4,7 @@
 *.dll
 *.so
 *.dylib
-homerun2-light-catcher
+/homerun2-light-catcher
 /wled-mock
 
 # Test

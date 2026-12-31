@@ -19,7 +19,7 @@ task render-manifests-quick
 Or with custom parameters:
 
 ```bash
-dagger call -m github.com/stuttgart-things/dagger/kcl@v0.82.0 run \
+dagger call -m github.com/stuttgart-things/dagger/kcl@v1.1.0 run \
   --source "kcl" \
   --parameters-file="tests/kcl-deploy-profile.yaml" \
   export --path="/tmp/rendered-manifests.yaml"

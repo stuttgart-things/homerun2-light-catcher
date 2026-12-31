@@ -260,7 +260,7 @@ internal/
   models/                  # CaughtMessage struct
   profile/                 # YAML profile loading, effect matching, color palettes
   wled/                    # WLED HTTP client
-dagger/                    # CI functions (Lint, Build, BuildMockImage, Test, Scan)
+.dagger/                   # CI functions (Lint, Build, BuildMockImage, Test, Scan)
 kcl/                       # KCL deployment manifests (light-catcher)
 kcl-wled-mock/             # KCL deployment manifests (WLED mock)
 tests/                     # Test data (profiles, deploy config)
